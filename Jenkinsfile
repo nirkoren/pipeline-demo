@@ -1,25 +1,17 @@
-pipeline {
-    agent any
+node('built-in') {
+    def nodeHome = tool name: 'node26', type: 'nodejs'
 
-    tools {
-        nodejs 'node26'
-    }
-
-    stages {
+    withEnv(["PATH+NODE=${nodeHome}/bin"]) {
         stage('Install') {
-            steps {
-                sh 'npm ci'
-            }
+            sh 'npm ci'
         }
+
         stage('Build') {
-            steps {
-                sh 'npm run build'
-            }
+            sh 'npm run build'
         }
+
         stage('Test') {
-            steps {
-                sh 'npm test'
-            }
+            sh 'npm test'
         }
     }
 }
