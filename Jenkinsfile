@@ -12,6 +12,7 @@ node('built-in') {
 
         stage('Test') {
             sh 'npm test'
+            junit 'test-results.xml'
         }
     }
 }
