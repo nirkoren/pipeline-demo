@@ -1,0 +1,14 @@
+{
+  "name": "pipeline-demo",
+  "version": "1.0.0",
+  "description": "Hello World demo project",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "build": "node build.js",
+    "test": "node --test src/index.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
