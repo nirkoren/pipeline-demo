@@ -1,4 +1,6 @@
 node('built-in') {
+    checkout scm
+
     def nodeHome = tool name: 'node26', type: 'nodejs'
 
     withEnv(["PATH+NODE=${nodeHome}/bin"]) {
@@ -12,7 +14,7 @@ node('built-in') {
 
         stage('Test') {
             sh 'npm test'
-            junit 'test-results.xml'
+            junit testResults: 'test-results.xml', allowEmptyResults: false
         }
     }
 }
