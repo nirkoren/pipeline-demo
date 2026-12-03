@@ -5,15 +5,19 @@ node('built-in') {
 
     withEnv(["PATH+NODE=${nodeHome}/bin"]) {
         stage('Install') {
+            println "Installing dependencies..."
             sh 'npm ci'
         }
 
         stage('Build') {
+            println "Building..."
             sh 'npm run build'
         }
 
         stage('Test') {
+            println "Running tests..."
             sh 'npm test'
+            println "Publish results..."
             junit testResults: 'test-results.xml', allowEmptyResults: false
         }
     }
