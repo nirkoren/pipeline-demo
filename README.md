@@ -1,4 +1,4 @@
-# pipeline-demo
+# pipeline-demo - DevOpsCon
 
 A simple Hello World Node.js project with a Jenkins CI pipeline.
 
